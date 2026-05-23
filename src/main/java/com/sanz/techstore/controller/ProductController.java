@@ -1,5 +1,6 @@
 package com.sanz.techstore.controller;
 
+import com.sanz.techstore.dto.ApiResponse;
 import com.sanz.techstore.dto.CreateProductRequest;
 import com.sanz.techstore.dto.ProductResponse;
 import com.sanz.techstore.service.ProductService;
@@ -17,7 +18,8 @@ public class ProductController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public ProductResponse createProduct(@Valid @RequestBody CreateProductRequest request){
-        return productService.createProduct(request);
+    public ApiResponse<ProductResponse> createProduct(@Valid @RequestBody CreateProductRequest request){
+        ProductResponse product = productService.createProduct(request);
+        return ApiResponse.success("Producto agregado correctamente ", product);
     }
 }
