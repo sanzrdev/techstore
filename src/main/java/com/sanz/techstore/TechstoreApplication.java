@@ -1,4 +1,4 @@
-package con.sanz.techstore;
+package com.sanz.techstore;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
