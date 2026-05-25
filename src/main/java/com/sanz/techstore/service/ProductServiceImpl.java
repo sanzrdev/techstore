@@ -2,6 +2,7 @@ package com.sanz.techstore.service;
 
 import com.sanz.techstore.dto.CreateProductRequest;
 import com.sanz.techstore.dto.ProductResponse;
+import com.sanz.techstore.dto.UpdateProductRequest;
 import com.sanz.techstore.entity.Product;
 import com.sanz.techstore.exception.ProductNotFoundException;
 import com.sanz.techstore.repository.ProductRepository;
@@ -48,6 +49,21 @@ public class ProductServiceImpl implements ProductService{
         return mapToProductResponse(product);
     }
 
+    @Override
+    public ProductResponse updateProduct(Long id, UpdateProductRequest request) {
+        Product product = productRepository.findById(id).orElseThrow(() -> new ProductNotFoundException(id));
+
+        product.setName(request.name());
+        product.setDescription(request.description());
+        product.setPrice(request.price());
+        product.setStock(request.stock());
+
+        Product updateProduct = productRepository.save(product);
+
+        return mapToProductResponse(updateProduct);
+    }
+
+
     private ProductResponse mapToProductResponse(Product product){
         return new ProductResponse(
                 product.getId(),
@@ -58,4 +74,6 @@ public class ProductServiceImpl implements ProductService{
                 product.getCreatedAt()
         );
     }
+
+
 }
