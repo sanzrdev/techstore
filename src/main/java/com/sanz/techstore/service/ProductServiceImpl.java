@@ -1,6 +1,7 @@
 package com.sanz.techstore.service;
 
 import com.sanz.techstore.dto.CreateProductRequest;
+import com.sanz.techstore.dto.PageResponse;
 import com.sanz.techstore.dto.ProductResponse;
 import com.sanz.techstore.dto.UpdateProductRequest;
 import com.sanz.techstore.entity.Product;
@@ -9,6 +10,10 @@ import com.sanz.techstore.mapper.ProductMapper;
 import com.sanz.techstore.repository.ProductRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.cglib.core.Local;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -32,11 +37,35 @@ public class ProductServiceImpl implements ProductService{
     }
 
     @Override
-    public List<ProductResponse> getAllProduct() {
-       return productRepository.findByActiveTrue().stream()
+    public PageResponse<ProductResponse> getlAllProducts(int page, int size, String sortBy, String direction) {
+        Sort sort = direction.equalsIgnoreCase("desc") ? Sort.by(sortBy).descending() : Sort.by(sortBy).ascending();
+
+        Pageable pageable = PageRequest.of(page, size,sort);
+
+        Page<Product> productPage = productRepository.findByActiveTrue(pageable);
+
+        List<ProductResponse> content = productPage.getContent()
+                .stream()
                 .map(productMapper::toResponse)
                 .toList();
+
+        return new PageResponse<>(
+                content,
+                productPage.getNumber(),
+                productPage.getSize(),
+                productPage.getTotalElements(),
+                productPage.getTotalPages(),
+                productPage.isLast()
+
+        );
     }
+
+//    @Override
+//    public List<ProductResponse> getAllProduct() {
+//       return productRepository.findByActiveTrue().stream()
+//                .map(productMapper::toResponse)
+//                .toList();
+//    }
 
     @Override
     public ProductResponse getProductById(Long id) {
