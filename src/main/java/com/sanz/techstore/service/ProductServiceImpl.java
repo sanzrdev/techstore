@@ -5,6 +5,7 @@ import com.sanz.techstore.dto.ProductResponse;
 import com.sanz.techstore.dto.UpdateProductRequest;
 import com.sanz.techstore.entity.Product;
 import com.sanz.techstore.exception.ProductNotFoundException;
+import com.sanz.techstore.mapper.ProductMapper;
 import com.sanz.techstore.repository.ProductRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.cglib.core.Local;
@@ -18,30 +19,22 @@ import java.util.List;
 public class ProductServiceImpl implements ProductService{
 
     private final ProductRepository productRepository;
+    private final ProductMapper productMapper;
 
     @Override
     public ProductResponse createProduct(CreateProductRequest request) {
 
         //Create product
-        Product product = Product.builder()
-                .name(request.name())
-                .description(request.description())
-                .price(request.price())
-                .stock(request.stock())
-                .createdAt(LocalDateTime.now())
-                .updatedAt(LocalDateTime.now())
-                .active(true)
-                .build();
-
+        Product product = productMapper.toEntity(request);
         Product savedProduct = productRepository.save(product);
 
-        return mapToProductResponse(savedProduct);
+        return productMapper.toResponse(savedProduct);
     }
 
     @Override
     public List<ProductResponse> getAllProduct() {
        return productRepository.findByActiveTrue().stream()
-                .map(this::mapToProductResponse)
+                .map(productMapper::toResponse)
                 .toList();
     }
 
@@ -49,22 +42,18 @@ public class ProductServiceImpl implements ProductService{
     public ProductResponse getProductById(Long id) {
         Product product = productRepository.findById(id).filter(Product::getActive).orElseThrow(() -> new ProductNotFoundException(id));
 
-        return mapToProductResponse(product);
+        return productMapper.toResponse(product);
     }
 
     @Override
     public ProductResponse updateProduct(Long id, UpdateProductRequest request) {
         Product product = productRepository.findById(id).filter(Product::getActive).orElseThrow(() -> new ProductNotFoundException(id));
 
-        product.setName(request.name());
-        product.setDescription(request.description());
-        product.setPrice(request.price());
-        product.setStock(request.stock());
-        product.setUpdatedAt(LocalDateTime.now());
+        productMapper.updateEntity(product,request);
 
         Product updateProduct = productRepository.save(product);
 
-        return mapToProductResponse(updateProduct);
+        return productMapper.toResponse(updateProduct);
     }
 
     @Override
@@ -76,19 +65,6 @@ public class ProductServiceImpl implements ProductService{
 
         productRepository.save(product);
     }
-
-
-    private ProductResponse mapToProductResponse(Product product){
-        return new ProductResponse(
-                product.getId(),
-                product.getName(),
-                product.getDescription(),
-                product.getPrice(),
-                product.getStock(),
-                product.getCreatedAt()
-        );
-    }
-
 
 
 
