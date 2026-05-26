@@ -25,3 +25,8 @@ springdoc:
     path: /api-docs
   swagger-ui:
     path: /swagger-ui.html
+
+logging:
+  level:
+    com.sanz.techstore: DEBUG
+    org.hibernate.SQL: DEBUG

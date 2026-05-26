@@ -18,8 +18,11 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
+import lombok.extern.slf4j.Slf4j;
+
 import java.util.List;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class ProductServiceImpl implements ProductService{
@@ -29,13 +32,19 @@ public class ProductServiceImpl implements ProductService{
 
     @Override
     public ProductResponse createProduct(CreateProductRequest request) {
+
+        log.info("Creating product with name: {}", request.name());
+
         if(productRepository.existsByNameIgnoreCaseAndActiveTrue(request.name().trim())){
+            log.warn("Product creation failed. Duplicate product name: {}", request.name());
             throw new ProductAlreadyExistsException(request.name());
         }
 
         //Create product
         Product product = productMapper.toEntity(request);
         Product savedProduct = productRepository.save(product);
+
+        log.info("Product created succesfully with id: {}", savedProduct.getId());
 
         return productMapper.toResponse(savedProduct);
     }
@@ -74,6 +83,9 @@ public class ProductServiceImpl implements ProductService{
 
     @Override
     public ProductResponse getProductById(Long id) {
+
+        log.info("Searching product by id: {}", id);
+
         Product product = productRepository.findById(id).filter(Product::getActive).orElseThrow(() -> new ProductNotFoundException(id));
 
         return productMapper.toResponse(product);
@@ -82,9 +94,12 @@ public class ProductServiceImpl implements ProductService{
     @Override
     public ProductResponse updateProduct(Long id, UpdateProductRequest request) {
 
+        log.info("Updating product with id: {}",id);
+
         Product product = productRepository.findById(id).filter(Product::getActive).orElseThrow(() -> new ProductNotFoundException(id));
 
         if(!product.getName().equalsIgnoreCase(request.name().trim()) && productRepository.existsByNameIgnoreCaseAndActiveTrue(request.name().trim())){
+            log.warn("Product update failed. Duplicate product name: {}", request.name());
             throw new ProductAlreadyExistsException(request.name());
         }
 
@@ -92,15 +107,21 @@ public class ProductServiceImpl implements ProductService{
 
         Product updateProduct = productRepository.save(product);
 
+        log.info("Product update succesfully with id: {}",updateProduct.getId());
+
         return productMapper.toResponse(updateProduct);
     }
 
     @Override
     public void deleteProduct(Long id) {
+
+        log.info("Soft deleting product with id: {}", id);
+
         Product product = productRepository.findById(id).filter(Product::getActive).orElseThrow(() -> new ProductNotFoundException(id));
 
         product.setActive(false);
 
+        log.info("Product soft deleted successfully with id: {}", id);
         productRepository.save(product);
     }
 
