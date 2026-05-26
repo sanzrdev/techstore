@@ -11,13 +11,14 @@ public interface ProductService {
 
     ProductResponse createProduct(CreateProductRequest request);
 
-    //List<ProductResponse> getAllProduct();
-    PageResponse<ProductResponse> getlAllProducts(
+    PageResponse<ProductResponse> getAllProducts(
+            String name,
             int page,
             int size,
             String sortBy,
             String direction
     );
+
 
     ProductResponse getProductById(Long id);
 

@@ -13,4 +13,6 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
 
     //List<Product> findByActiveTrue();
     Page<Product> findByActiveTrue(Pageable pageable);
+
+    Page<Product> findByActiveTrueAndNameContainingIgnoreCase(String name, Pageable pageable);
 }

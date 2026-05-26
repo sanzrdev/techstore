@@ -38,14 +38,19 @@ public class ProductServiceImpl implements ProductService{
     }
 
     @Override
-    public PageResponse<ProductResponse> getlAllProducts(int page, int size, String sortBy, String direction) {
+    public PageResponse<ProductResponse> getAllProducts(String name,int page, int size, String sortBy, String direction) {
         PaginationValidator.validate(page, size, sortBy, direction);
 
         Sort sort = direction.equalsIgnoreCase("desc") ? Sort.by(sortBy).descending() : Sort.by(sortBy).ascending();
 
         Pageable pageable = PageRequest.of(page, size,sort);
 
-        Page<Product> productPage = productRepository.findByActiveTrue(pageable);
+        Page<Product> productPage;
+        if(name !=null && !name.isBlank()){
+            productPage = productRepository.findByActiveTrueAndNameContainingIgnoreCase(name.trim(),pageable);
+        }else {
+            productPage = productRepository.findByActiveTrue(pageable);
+        }
 
         List<ProductResponse> content = productPage.getContent()
                 .stream()
@@ -63,12 +68,6 @@ public class ProductServiceImpl implements ProductService{
         );
     }
 
-//    @Override
-//    public List<ProductResponse> getAllProduct() {
-//       return productRepository.findByActiveTrue().stream()
-//                .map(productMapper::toResponse)
-//                .toList();
-//    }
 
     @Override
     public ProductResponse getProductById(Long id) {

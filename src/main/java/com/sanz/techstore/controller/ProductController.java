@@ -26,12 +26,14 @@ public class ProductController {
 
     @GetMapping
     public ApiResponse<PageResponse<ProductResponse>> getAllProducts(
+            @RequestParam(required = false) String name,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size,
             @RequestParam(defaultValue = "id") String sortBy,
             @RequestParam(defaultValue = "asc") String direction
     ){
-        PageResponse<ProductResponse> products = productService.getlAllProducts(
+        PageResponse<ProductResponse> products = productService.getAllProducts(
+                name,
                 page,
                 size,
                 sortBy,
