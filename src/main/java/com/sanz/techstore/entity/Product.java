@@ -29,4 +29,10 @@ public class Product {
     @Column(name = "created_at")
     private LocalDateTime createdAt;
 
+    @Column(nullable = false)
+    private Boolean active;
+
+    @Column(name = "updated_at")
+    private LocalDateTime updatedAt;
+
 }

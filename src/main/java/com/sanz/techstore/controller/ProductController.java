@@ -48,4 +48,9 @@ public class ProductController {
 
         return ApiResponse.success("Producto actualizado correctamente", product);
     }
+
+    @DeleteMapping("/{id}")
+    public void deleteProduct(@PathVariable Long id){
+        productService.deleteProduct(id);
+    }
 }
