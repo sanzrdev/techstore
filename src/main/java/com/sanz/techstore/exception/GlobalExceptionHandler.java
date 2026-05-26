@@ -86,5 +86,22 @@ public class GlobalExceptionHandler {
 
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
     }
+
+    @ExceptionHandler(ProductAlreadyExistsException.class)
+    public ResponseEntity<ErrorResponse> handleProductAlreadyExistsException(
+            ProductAlreadyExistsException ex,
+            HttpServletRequest request
+    ){
+        ErrorResponse response = new ErrorResponse(
+          false,
+          ex.getMessage(),
+          HttpStatus.CONFLICT.value(),
+          request.getRequestURI(),
+          LocalDateTime.now(),
+          null
+        );
+
+        return  ResponseEntity.status(HttpStatus.CONFLICT).body(response);
+    }
 }
 

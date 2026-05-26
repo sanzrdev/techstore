@@ -5,6 +5,7 @@ import com.sanz.techstore.dto.PageResponse;
 import com.sanz.techstore.dto.ProductResponse;
 import com.sanz.techstore.dto.UpdateProductRequest;
 import com.sanz.techstore.entity.Product;
+import com.sanz.techstore.exception.ProductAlreadyExistsException;
 import com.sanz.techstore.exception.ProductNotFoundException;
 import com.sanz.techstore.mapper.ProductMapper;
 import com.sanz.techstore.repository.ProductRepository;
@@ -28,6 +29,9 @@ public class ProductServiceImpl implements ProductService{
 
     @Override
     public ProductResponse createProduct(CreateProductRequest request) {
+        if(productRepository.existsByNameIgnoreCaseAndActiveTrue(request.name().trim())){
+            throw new ProductAlreadyExistsException(request.name());
+        }
 
         //Create product
         Product product = productMapper.toEntity(request);
@@ -77,7 +81,12 @@ public class ProductServiceImpl implements ProductService{
 
     @Override
     public ProductResponse updateProduct(Long id, UpdateProductRequest request) {
+
         Product product = productRepository.findById(id).filter(Product::getActive).orElseThrow(() -> new ProductNotFoundException(id));
+
+        if(!product.getName().equalsIgnoreCase(request.name().trim()) && productRepository.existsByNameIgnoreCaseAndActiveTrue(request.name().trim())){
+            throw new ProductAlreadyExistsException(request.name());
+        }
 
         productMapper.updateEntity(product,request);
 
