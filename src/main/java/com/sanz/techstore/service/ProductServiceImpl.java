@@ -8,6 +8,7 @@ import com.sanz.techstore.entity.Product;
 import com.sanz.techstore.exception.ProductNotFoundException;
 import com.sanz.techstore.mapper.ProductMapper;
 import com.sanz.techstore.repository.ProductRepository;
+import com.sanz.techstore.util.PaginationValidator;
 import lombok.RequiredArgsConstructor;
 import org.springframework.cglib.core.Local;
 import org.springframework.data.domain.Page;
@@ -38,6 +39,8 @@ public class ProductServiceImpl implements ProductService{
 
     @Override
     public PageResponse<ProductResponse> getlAllProducts(int page, int size, String sortBy, String direction) {
+        PaginationValidator.validate(page, size, sortBy, direction);
+
         Sort sort = direction.equalsIgnoreCase("desc") ? Sort.by(sortBy).descending() : Sort.by(sortBy).ascending();
 
         Pageable pageable = PageRequest.of(page, size,sort);
