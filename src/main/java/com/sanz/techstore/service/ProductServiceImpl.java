@@ -17,7 +17,6 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -92,7 +91,6 @@ public class ProductServiceImpl implements ProductService{
         Product product = productRepository.findById(id).filter(Product::getActive).orElseThrow(() -> new ProductNotFoundException(id));
 
         product.setActive(false);
-        product.setUpdatedAt(LocalDateTime.now());
 
         productRepository.save(product);
     }
