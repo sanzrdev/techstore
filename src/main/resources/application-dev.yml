@@ -4,9 +4,9 @@ server:
 spring:
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/techstore_product_db
-    username: techstore_user
-    password: techstore_pass
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/techstore_product_db}
+    username: ${DB_USER:techstore_user}
+    password: ${DB_PASSWORD:techstore_pass}
     driver-class-name: org.postgresql.Driver
 
   jpa:

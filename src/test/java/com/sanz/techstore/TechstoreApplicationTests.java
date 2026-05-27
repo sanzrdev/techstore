@@ -1,4 +1,4 @@
-package con.sanz.techstore;
+package com.sanz.techstore;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

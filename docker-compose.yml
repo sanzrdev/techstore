@@ -1,0 +1,33 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: techstore-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: techstore_user
+      POSTGRES_PASSWORD: techstore_pass
+      POSTGRES_DB: techstore_product_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  product-service:
+    build: .
+    container_name: techstore-product-service
+
+    depends_on:
+      - postgres
+
+    ports:
+      - "8080:8080"
+
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/techstore_product_db
+      DB_USER: techstore_user
+      DB_PASSWORD: techstore_pass
+
+volumes:
+  postgres_data:
