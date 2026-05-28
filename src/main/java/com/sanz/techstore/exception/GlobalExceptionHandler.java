@@ -92,6 +92,8 @@ public class GlobalExceptionHandler {
             ProductAlreadyExistsException ex,
             HttpServletRequest request
     ){
+        ex.printStackTrace();
+
         ErrorResponse response = new ErrorResponse(
           false,
           ex.getMessage(),

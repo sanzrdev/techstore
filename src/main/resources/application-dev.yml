@@ -30,3 +30,26 @@ logging:
   level:
     com.sanz.techstore: DEBUG
     org.hibernate.SQL: DEBUG
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+  endpoint:
+    health:
+      show-details: always
+
+    info:
+      enabled: true
+
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: TechStore Product Service
+    version: 1.0.0
+    owner: Roldan Sanz
