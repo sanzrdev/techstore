@@ -15,7 +15,7 @@ services:
       - postgres_data:/var/lib/postgresql/data
 
   product-service:
-    build: .
+    build: ./product-service
     container_name: techstore-product-service
 
     depends_on:
