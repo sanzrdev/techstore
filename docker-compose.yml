@@ -20,12 +20,22 @@ services:
 
     depends_on:
       - postgres
+      - discovery-server
 
     ports:
       - "8080:8080"
 
     env_file:
       - .env
+
+    environment:
+      EUREKA_SERVER_URL: http://discovery-server:8761/eureka
+
+  discovery-server:
+    build: ./discovery-server
+    container_name: techstore-discovery-server
+    ports:
+      - "8761:8761"
 
 volumes:
   postgres_data:
