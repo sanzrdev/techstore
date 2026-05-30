@@ -10,10 +10,21 @@ spring:
       server:
         webmvc:
           routes:
-            - id: product-service
+            - id: product-service-list
               uri: lb://TECHSTORE
               predicates:
-                - Path=/api/v1/products/**
+                - Path=/products
+              filters:
+                - SetPath=/api/v1/products
+
+
+            - id: product-service-detail
+              uri: lb://TECHSTORE
+              predicates:
+                - Path=/products/**
+              filters:
+                - RewritePath=/products/(?<segment>.*), /api/v1/products/${segment}
+
 
 
 eureka:
