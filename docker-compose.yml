@@ -37,5 +37,19 @@ services:
     ports:
       - "8761:8761"
 
+  api-gateway:
+    build: ./api-gateway
+    container_name: techstore-api-gateway
+
+    depends_on:
+      - discovery-server
+      - product-service
+
+    ports:
+      - "8085:8085"
+
+    environment:
+      EUREKA_SERVER_URL: http://discovery-server:8761/eureka
+
 volumes:
   postgres_data:
