@@ -16,6 +16,10 @@ spring:
                 - Path=/products
               filters:
                 - SetPath=/api/v1/products
+                - name: CircuitBreaker
+                  args:
+                    id: productServiceCircuitBreaker
+                    fallbackUri: forward:/fallback/products
 
 
             - id: product-service-detail
@@ -24,7 +28,10 @@ spring:
                 - Path=/products/**
               filters:
                 - RewritePath=/products/(?<segment>.*), /api/v1/products/${segment}
-
+                - name: CircuitBreaker
+                  args:
+                    id: productServiceCircuitBreaker
+                    fallbackUri: forward:/fallback/products
 
 
 eureka:
