@@ -31,6 +31,19 @@ services:
     environment:
       EUREKA_SERVER_URL: http://discovery-server:8761/eureka
 
+  inventory-server:
+    build: ./inventory-service
+    container_name: techstore-inventory-service
+
+    depends_on:
+      - discovery-server
+
+    ports:
+      - "8082:8082"
+
+    environment:
+      EUREKA_SERVER_URL: http://discovery-server:8761/eureka
+
   discovery-server:
     build: ./discovery-server
     container_name: techstore-discovery-server

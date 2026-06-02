@@ -1,5 +1,6 @@
 package com.sanz.techstore.controller;
 
+import com.sanz.techstore.client.InventoryClient;
 import com.sanz.techstore.dto.*;
 import com.sanz.techstore.service.ProductService;
 import jakarta.validation.Valid;
@@ -16,6 +17,7 @@ import java.util.List;
 public class ProductController {
 
     private final ProductService productService;
+    private final InventoryClient inventoryClient;
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
@@ -62,5 +64,10 @@ public class ProductController {
     @DeleteMapping("/{id}")
     public void deleteProduct(@PathVariable Long id){
         productService.deleteProduct(id);
+    }
+
+    @GetMapping("/inventory/{id}")
+    public InventoryResponse getInventory(@PathVariable Long id){
+        return inventoryClient.getInventory(id);
     }
 }
